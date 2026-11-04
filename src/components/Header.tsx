@@ -11,6 +11,7 @@ export function Header() {
     { label: "Pacalaca", href: withBase("/#pacalaca") },
     { label: "VOTE", href: withBase("/#vote") },
     { label: "Pricing", href: withBase("/#pricing") },
+    { label: "Open Source", href: withBase("/#open-source") },
     { label: "About", href: withBase("/about") },
   ];
 

@@ -27,6 +27,16 @@ const faqs = [
       "VOTE guides your team through scoring each work item on the four WSJF dimensions — Business Value, Time Criticality, Risk Reduction / Opportunity Enablement, and Job Size — using relative sizing (Fibonacci sequence: 1, 2, 3, 5, 8, 13, 20). Everyone votes anonymously, results are revealed simultaneously, the team discusses outliers, and VOTE calculates the final WSJF score. Your backlog is automatically ranked by priority.",
   },
   {
+    question: "What is Intelligent HVAC?",
+    answer:
+      "Intelligent HVAC is a free, open-source Home Assistant integration that learns how your house heats and cools. Instead of running a fixed schedule, it measures two things from the history already in Home Assistant — how fast your house loses heat and how strong your furnace is — and uses them to start the heat at the right time so the house hits your target temperature at wake-up. In cooling season it also tells you when opening a window will do the job instead of the AC. It is a personal open-source project by Joe Henzi, not a commercial product of Henzi's Services LLC. The full write-up is at henzis.com/intelligent-hvac.",
+  },
+  {
+    question: "How do I install Intelligent HVAC, and what does it cost?",
+    answer:
+      "It's free under the GPL-3.0 and installs through HACS as a custom repository — the instructions are in the GitHub repo at github.com/JHenzi/IntelligentHVAC. You need Home Assistant with a thermostat it can control and enough recorder history for it to learn from. Everything runs locally: no cloud, no account, nothing to buy. It's in public beta (v1.2.0b2 as of November 2026) and runs in Joe's own home first, so treat it as beta software — there's a fallback automation that raises the heat if the smart start doesn't happen, and a one-tap pause for everything that touches the thermostat.",
+  },
+  {
     question: "What does the Fair Housing Act check do?",
     answer:
       "The Fair Housing Act prohibits language in listings that discriminates based on race, color, national origin, religion, sex, familial status, or disability. MLS Writer reviews the copy it generates against those standards and flags wording that looks like a problem, so you can fix it before it goes out. It's a drafting aid, not legal advice or a compliance guarantee — you and your broker are still responsible for what you publish.",
@@ -34,7 +44,7 @@ const faqs = [
   {
     question: "Who is Henzi's Services LLC?",
     answer:
-      "Henzi's Services LLC is the company behind MLS Writer, Pacalaca, and VOTE - founded by Joe Henzi of Henzi.org and the Henzi Foundation. We build tools for humans, using AI and other software to get things done for you whether that's a real estate agent, an everyday investor, or an enterprise engineering team.",
+      "Henzi's Services LLC is the company behind MLS Writer, Pacalaca, and VOTE - founded by Joe Henzi of Henzi.org and the Henzi Foundation. Joe also publishes open-source work under his own name, such as Intelligent HVAC. We build tools for humans, using AI and other software to get things done for you whether that's a real estate agent, an everyday investor, or an enterprise engineering team.",
   },
 ];
 

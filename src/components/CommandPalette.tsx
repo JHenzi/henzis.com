@@ -33,6 +33,14 @@ export function CommandPalette() {
       action: () => window.location.href = withBase("/about"),
       category: "Navigation",
     },
+    {
+      id: "intelligent-hvac",
+      title: "Intelligent HVAC",
+      description: "Open-source Home Assistant integration that learns your house",
+      icon: FileText,
+      action: () => window.location.href = withBase("/intelligent-hvac"),
+      category: "Navigation",
+    },
   ];
 
   const filteredCommands = commands.filter(

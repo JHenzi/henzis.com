@@ -1,0 +1,430 @@
+---
+import Layout from '../layouts/main.astro';
+
+const repo = 'https://github.com/JHenzi/IntelligentHVAC';
+const roadmap = 'https://github.com/JHenzi/IntelligentHVAC/blob/master/documentation/ROADMAP.md';
+const changelog = 'https://github.com/JHenzi/IntelligentHVAC/blob/master/CHANGELOG.md';
+
+const whatItDoes = [
+	{
+		label: 'Learns the house',
+		accent: 'bg-brand-green',
+		body:
+			'From the Home Assistant recorder history it fits a first-order thermal model of the home: the heat-loss rate, measured while the furnace is off, and the heating power, measured across long heating runs.',
+	},
+	{
+		label: 'Pre-heats on time',
+		accent: 'bg-brand-red',
+		body:
+			'It solves for the recovery time — 65 → 70°F, say — at the current outdoor temperature. Colder nights mean an earlier start, by construction rather than by guesswork.',
+	},
+	{
+		label: 'Says when to open a window',
+		accent: 'bg-brand-blue',
+		body:
+			'In cooling season it compares indoor, outdoor and forecast temperatures, and suggests windows over AC when that will hold the house comfortably.',
+	},
+	{
+		label: 'Keeps a safety net',
+		accent: 'bg-brand-yellow',
+		body:
+			"A plain fallback automation raises the heat if the smart start hasn't happened by a fixed lead time, and leaves a notification saying so. A bad model can't leave you with a cold morning.",
+	},
+	{
+		label: 'Shows its work',
+		accent: 'bg-brand-purple',
+		body:
+			"A ready-made dashboard shows tonight's plan — setback, heat-up start, wake-up — a one-tap Pause / Resume for everything that touches the thermostat, and what the model has learned and when it last refit.",
+	},
+	{
+		label: 'Stays local and private',
+		accent: 'bg-brand-green',
+		body:
+			'No cloud and no account. Everything runs inside Home Assistant, on hardware you already own.',
+	},
+];
+
+const scorecard = [
+	{ metric: 'Average timing error', before: '128 min (always too early)', after: '4.3 min' },
+	{ metric: '65→70°F with 50°F outside', before: '177 min', after: '43 min' },
+	{ metric: 'Model confidence', before: '58%', after: '88%' },
+];
+
+const practice = [
+	{
+		label: 'Tests at two levels',
+		body:
+			'Unit tests for the physics and the data pipeline, plus an end-to-end run against a real Home Assistant instance in Docker — on both the stable and beta channels.',
+	},
+	{
+		label: 'Safe upgrades',
+		body:
+			'Old learned data is archived, never deleted, and the live install was backed up before cutover.',
+	},
+	{
+		label: 'CI/CD',
+		body:
+			'GitHub Actions running hassfest, HACS validation, pytest, the sandbox end-to-end run, CodeQL and Dependabot, with tag-driven releases on beta and stable channels.',
+	},
+];
+
+const stack = [
+	'Python',
+	'Home Assistant',
+	'config flow',
+	'DataUpdateCoordinator',
+	'recorder',
+	'HACS',
+	'Docker',
+	'GitHub Actions',
+	'CodeQL',
+	'Claude Code',
+];
+---
+
+<Layout title="Intelligent HVAC - Henzi's Services LLC">
+	<!-- Hero -->
+	<section class="border-b-[3px] border-line bg-mls-gradient">
+		<div class="mx-auto max-w-[1180px] px-4 py-[70px] md:px-7">
+			<div class="max-w-[62ch]">
+				<div class="mono-label text-xs text-[#1B1712]">[ Open source · Home Assistant ]</div>
+				<h1 class="mt-3.5 text-[clamp(36px,5.2vw,60px)] font-extrabold leading-none tracking-[-0.02em]">
+					Intelligent HVAC
+					<br />
+					<span class="serif-accent">learns your house.</span>
+				</h1>
+				<p class="mt-5 text-[19px] leading-relaxed text-[#1B1712]">
+					A Home Assistant integration that learns how your house heats and cools — so
+					it's warm when you wake up, and you know when to open a window instead of
+					running the AC.
+				</p>
+
+				<div class="mt-7 flex flex-wrap gap-3">
+					<a
+						href={repo}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-line bg-ink px-5 py-3 text-xs tracking-[0.06em] text-paper no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs"
+					>
+						Source on GitHub →
+					</a>
+					<a
+						href={roadmap}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-line bg-card px-5 py-3 text-xs tracking-[0.06em] text-ink no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs"
+					>
+						Roadmap
+					</a>
+					<a
+						href={changelog}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-line bg-card px-5 py-3 text-xs tracking-[0.06em] text-ink no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs"
+					>
+						Changelog
+					</a>
+				</div>
+
+				<dl class="mt-8 grid gap-3 sm:grid-cols-3">
+					<div class="border-[3px] border-line bg-card p-3.5 shadow-hard">
+						<dt class="mono-label text-[11px] text-ink-soft">Status</dt>
+						<dd class="mt-1 font-bold">Public beta — v1.2.0b2, November 2026</dd>
+					</div>
+					<div class="border-[3px] border-line bg-card p-3.5 shadow-hard">
+						<dt class="mono-label text-[11px] text-ink-soft">License</dt>
+						<dd class="mt-1 font-bold">GPL-3.0</dd>
+					</div>
+					<div class="border-[3px] border-line bg-card p-3.5 shadow-hard">
+						<dt class="mono-label text-[11px] text-ink-soft">Install</dt>
+						<dd class="mt-1 font-bold">HACS custom repository</dd>
+					</div>
+				</dl>
+			</div>
+		</div>
+	</section>
+
+	<!-- The problem / the measurement -->
+	<section class="mx-auto max-w-[1180px] px-4 pb-10 pt-[70px] md:px-7">
+		<div class="grid gap-11 lg:grid-cols-[1.1fr_1fr]">
+			<div class="max-w-[62ch]">
+				<div class="mono-label text-xs text-brand-red">[ The problem ]</div>
+				<h2 class="mt-3.5 text-[clamp(30px,4vw,44px)] font-extrabold leading-none tracking-[-0.02em]">
+					Smart thermostats guess.
+					<br />
+					<span class="serif-accent text-brand-red">This one measures.</span>
+				</h2>
+				<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+					Programmable thermostats run fixed schedules: <em>start heating at 5:30</em>.
+					Too early wastes a night of gas. Too late means a cold house. The
+					"smart recovery" features that are supposed to fix that are a black box —
+					and they don't know your house, your furnace, or tonight's weather.
+				</p>
+				<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+					Intelligent HVAC reads the thermostat and temperature history already sitting
+					in Home Assistant and learns two numbers for your home: how fast it loses
+					heat, and how strong the furnace is. From those it works out when to start
+					heating so the house reaches your target at wake-up. In my own home, its
+					predictions land within about four minutes of real heat-ups.
+				</p>
+			</div>
+
+			<div class="border-[3px] border-line bg-paper-2 p-6 shadow-hard-xl">
+				<div class="mono-label text-[11px] text-ink-soft">[ Two numbers, with units ]</div>
+				<div class="mt-4 space-y-4">
+					<div class="border-[3px] border-line bg-card p-4">
+						<div class="mono-label text-[11px] text-brand-blue">Heat-loss rate</div>
+						<p class="mt-1 text-[15.5px] leading-normal text-ink-soft">
+							How fast the house sheds heat, fit from the stretches when the furnace
+							is off.
+						</p>
+					</div>
+					<div class="border-[3px] border-line bg-card p-4">
+						<div class="mono-label text-[11px] text-brand-red">Heating power</div>
+						<p class="mt-1 text-[15.5px] leading-normal text-ink-soft">
+							How hard the furnace pushes back, fit from long heating runs.
+						</p>
+					</div>
+					<p class="text-[15px] leading-relaxed text-ink-soft">
+						Everything else — tonight's start time, the window-versus-AC call — falls
+						out of those two numbers and the outdoor temperature.
+					</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- What it does -->
+	<section class="mx-auto max-w-[1180px] px-4 py-10 md:px-7">
+		<div class="mono-label text-xs text-ink-soft">[ What it does ]</div>
+		<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+			Six jobs, one integration.
+		</h2>
+
+		<div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+			{whatItDoes.map((item) => (
+				<div class="relative border-[3px] border-line bg-card p-6 shadow-hard-xl transition-transform hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-hard-md">
+					<div class={`-mx-6 -mt-6 mb-5 h-2.5 border-b-[3px] border-line ${item.accent}`} />
+					<div class="mono-label text-[11px] tracking-[0.12em] text-ink-soft">
+						{item.label}
+					</div>
+					<p class="mt-2 text-[15.5px] leading-normal text-ink-soft">{item.body}</p>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<!-- Dashboard -->
+	<section class="border-y-[3px] border-line bg-paper-2">
+		<div class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+			<div class="mono-label text-xs text-ink-soft">[ The dashboard ]</div>
+			<h2 class="mt-3.5 max-w-[48ch] text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+				Tonight's plan, what the model learned,
+				<span class="serif-accent text-brand-blue">and a pause button.</span>
+			</h2>
+			<div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,460px)_1fr]">
+				<div class="border-[3px] border-line bg-card p-3 shadow-hard-xl">
+					<img
+						src="/intelligent-hvac-dashboard.png"
+						width="860"
+						height="1100"
+						alt="The Intelligent HVAC dashboard in Home Assistant: tonight's setback, heat-up start and wake-up times, the learned model values, and Pause / Resume controls"
+						class="block w-full border-2 border-line"
+						loading="lazy"
+					/>
+					<span class="mono-label mt-3 inline-block border-2 border-line bg-paper px-2 py-1 text-[11px] tracking-[0.1em] text-ink-soft">
+						[ shipped dashboard · my house ]
+					</span>
+				</div>
+
+				<div class="space-y-4">
+					<div class="border-[3px] border-line bg-card p-5 shadow-hard">
+						<div class="mono-label text-[11px] text-brand-red">Tonight</div>
+						<p class="mt-1.5 text-[15.5px] leading-normal text-ink-soft">
+							Setback time, the heat-up start the model picked, and the wake-up
+							target it's aiming at — before the night happens, not after.
+						</p>
+					</div>
+					<div class="border-[3px] border-line bg-card p-5 shadow-hard">
+						<div class="mono-label text-[11px] text-brand-blue">What it learned</div>
+						<p class="mt-1.5 text-[15.5px] leading-normal text-ink-soft">
+							The heat-loss rate and furnace power fit for this house, the measured
+							backtest error behind the confidence number, and when the model last
+							refit.
+						</p>
+					</div>
+					<div class="border-[3px] border-line bg-card p-5 shadow-hard">
+						<div class="mono-label text-[11px] text-brand-green">Pause / Resume</div>
+						<p class="mt-1.5 text-[15.5px] leading-normal text-ink-soft">
+							One tap stops everything that touches the thermostat. One tap starts it
+							again. No YAML, no digging through automations.
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- How it's going -->
+	<section class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+		<div class="max-w-[62ch]">
+			<div class="mono-label text-xs text-brand-green">[ How it's going ]</div>
+			<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+				The first version worked.
+				<br />
+				<span class="serif-accent text-brand-green">It was also far too cautious.</span>
+			</h2>
+			<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+				Version one learned a model of my house and ran my furnace, and last winter —
+				on the genuinely cold days — it got the timing right. On mild days it hedged: it
+				started the heat around 4 AM for a 7 AM wake-up on a 50°F morning, just in case.
+			</p>
+			<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+				So I rebuilt the heating model on physics instead of heuristics — heat-loss rate
+				and furnace power, each a number with units. Both versions are scored below
+				against the same eight real heat-ups from this fall, with outdoor temperatures
+				from 44 to 69°F.
+			</p>
+		</div>
+
+		<div class="mt-8 overflow-x-auto border-[3px] border-line bg-card shadow-hard-xl">
+			<table class="w-full border-collapse text-left">
+				<caption class="mono-label border-b-[3px] border-line bg-paper-2 px-5 py-3 text-left text-[11px] text-ink-soft">
+					Backtest · 8 real heat-ups · 44–69°F outside
+				</caption>
+				<thead>
+					<tr class="border-b-[3px] border-line">
+						<th scope="col" class="mono-label px-5 py-3 text-[11px] text-ink-soft">Measure</th>
+						<th scope="col" class="mono-label px-5 py-3 text-[11px] text-ink-soft">First version</th>
+						<th scope="col" class="mono-label px-5 py-3 text-[11px] text-brand-green">Now (v1.2)</th>
+					</tr>
+				</thead>
+				<tbody>
+					{scorecard.map((row) => (
+						<tr class="border-b-2 border-line/20 last:border-b-0">
+							<th scope="row" class="px-5 py-4 text-[15.5px] font-bold">{row.metric}</th>
+							<td class="px-5 py-4 text-[15.5px] text-ink-soft">{row.before}</td>
+							<td class="px-5 py-4 text-[15.5px] font-bold text-brand-green">{row.after}</td>
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
+
+		<p class="mt-5 max-w-[62ch] text-[17px] leading-relaxed text-ink-soft">
+			That's a <strong>97% smaller timing error</strong>. On a 50°F morning the heat now
+			starts more than two hours later than it used to — and still lands on time. Each
+			new prediction is scored against real heat-ups it never trained on, and the
+			confidence shown on the dashboard is that measured error, not a vibe.
+		</p>
+	</section>
+
+	<!-- What's next -->
+	<section class="border-y-[3px] border-line bg-[color-mix(in_srgb,var(--green)_9%,var(--paper))]">
+		<div class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+			<div class="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+				<div class="max-w-[62ch]">
+					<div class="mono-label text-xs text-ink-soft">[ What's next ]</div>
+					<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+						Refining, and retesting
+						<span class="serif-accent"> through a real winter.</span>
+					</h2>
+					<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+						The new model has only seen fall weather so far, down to 44°F outside.
+						This winter is the real test — the cold days the first version handled
+						well. Every beta runs in my own home first, and I watch how each morning
+						turns out.
+					</p>
+					<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+						Nothing is left to chance while that happens. A nighttime setback only
+						ever lowers the thermostat, never raises it. If the smart heat-up doesn't
+						happen, the backup automation raises the heat and sends a notification.
+						Everything that touches the thermostat can be paused from the dashboard
+						with one tap.
+					</p>
+				</div>
+
+				<div class="self-start border-[3px] border-line bg-card p-6 shadow-hard-xl">
+					<p class="serif-accent text-[26px] leading-tight">
+						"Automation that controls your house shouldn't be trusted blindly — so we
+						monitor the outcomes."
+					</p>
+					<div class="mono-label mt-4 text-[11px] text-ink-soft">
+						Design rule · Intelligent HVAC
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Engineering practice -->
+	<section class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+		<div class="mono-label text-xs text-ink-soft">[ Engineering practice ]</div>
+		<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+			It runs my furnace, so it gets real tests.
+		</h2>
+
+		<div class="mt-8 grid gap-6 md:grid-cols-3">
+			{practice.map((item) => (
+				<div class="border-[3px] border-line bg-card p-6 shadow-hard-lg">
+					<div class="mono-label text-[11px] text-brand-blue">{item.label}</div>
+					<p class="mt-2 text-[15.5px] leading-normal text-ink-soft">{item.body}</p>
+				</div>
+			))}
+		</div>
+
+		<div class="mt-8 border-[3px] border-line bg-paper-2 p-6 shadow-hard">
+			<div class="mono-label text-[11px] text-ink-soft">[ Built with ]</div>
+			<ul class="mt-3 flex list-none flex-wrap gap-2 p-0">
+				{stack.map((tech) => (
+					<li class="mono-label border-2 border-line bg-card px-2.5 py-1 text-[11px] tracking-[0.08em]">
+						{tech}
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<!-- CTA -->
+	<section class="border-t-[3px] border-line bg-ink text-paper">
+		<div class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+			<div class="max-w-[62ch]">
+				<div class="mono-label text-xs text-brand-yellow">[ Try it ]</div>
+				<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+					Every house teaches the model
+					<span class="serif-accent text-brand-yellow"> something different.</span>
+				</h2>
+				<p class="mt-4 text-[17px] leading-relaxed text-paper/80">
+					Running Home Assistant with a smart thermostat? Install the beta through HACS
+					as a custom repository and tell me how your mornings go. The heat-loss rate,
+					furnace power and backtest error it learns for your home are all on the
+					dashboard — sharing them in a GitHub issue makes it better for everyone.
+				</p>
+				<div class="mt-7 flex flex-wrap gap-3">
+					<a
+						href={repo}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-paper bg-brand-yellow px-5 py-3 text-xs tracking-[0.06em] text-[#1B1712] no-underline transition-transform hover:translate-x-px hover:translate-y-px"
+					>
+						Install instructions →
+					</a>
+					<a
+						href={`${repo}/issues`}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-paper px-5 py-3 text-xs tracking-[0.06em] text-paper no-underline transition-transform hover:translate-x-px hover:translate-y-px"
+					>
+						Open an issue
+					</a>
+				</div>
+				<p class="mt-7 text-[15px] leading-relaxed text-paper/60">
+					Intelligent HVAC is free software under the GPL-3.0, built and maintained by
+					Joe Henzi. It is a personal open-source project, not one of Henzi's Services
+					LLC's commercial products — there is no account, no cloud service and nothing
+					to buy.
+				</p>
+			</div>
+		</div>
+	</section>
+</Layout>

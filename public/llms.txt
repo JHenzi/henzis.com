@@ -10,6 +10,10 @@ Joe Henzi built [nlp.henzi.org](https://nlp.henzi.org) in 2022 with no formal Ja
 - [Pacalaca](https://pacalaca.app): Investing for humans. A platform built to make investing understandable and accessible to everyday people.
 - [VOTE](https://vote.henzi.org): Visual WSJF (Weighted Shortest Job First) prioritization tool. Built for engineering teams and for people with ADHD who need a simple, visual way to decide what matters right now. Free, no signup required.
 
+## Open source
+
+- [Intelligent HVAC](https://henzis.com/intelligent-hvac): A Home Assistant integration by Joe Henzi that learns a home's thermal behavior — its heat-loss rate and furnace power — from the thermostat history already in Home Assistant, then starts the heat so the house hits its target at wake-up and flags when opening a window beats running the AC. Public beta (v1.2.0b2, November 2026), GPL-3.0, installable through HACS, runs entirely locally. Source: https://github.com/JHenzi/IntelligentHVAC. A personal open-source project, not a commercial product of Henzi's Services LLC.
+
 ## About
 
 - [About Henzi's Services](https://henzis.com/about): Company mission, founder background, and product lineup.
