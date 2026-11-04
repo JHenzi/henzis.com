@@ -84,12 +84,12 @@ export function Hero() {
         </div>
 
         {/* Stamp collage */}
-        <div className="relative mx-auto h-[430px] w-full max-w-[440px]">
+        <div className="relative mx-auto h-[318px] w-full max-w-[356px]">
           <a
             href="https://mlswriter.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute left-0 top-1.5 w-[196px] -rotate-[5deg] border-[3px] border-line bg-card p-4 text-ink no-underline shadow-hard-xl transition-transform hover:rotate-[-3deg]"
+            className="absolute left-0 top-0 w-[196px] -rotate-[5deg] border-[3px] border-line bg-card p-4 text-ink no-underline shadow-hard-xl transition-transform hover:rotate-[-3deg]"
           >
             <div className="mono-label flex items-center justify-between text-[10px] text-brand-red">
               MLS Writer<span>№01</span>
@@ -107,7 +107,7 @@ export function Hero() {
             href="https://pacalaca.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute right-0 top-11 w-[196px] rotate-[4deg] border-[3px] border-line bg-card p-4 text-ink no-underline shadow-hard-xl transition-transform hover:rotate-[2deg]"
+            className="absolute right-0 top-[26px] w-[196px] rotate-[4deg] border-[3px] border-line bg-card p-4 text-ink no-underline shadow-hard-xl transition-transform hover:rotate-[2deg]"
           >
             <div className="mono-label flex items-center justify-between text-[10px] text-brand-blue">
               Pacalaca<span>№02</span>
@@ -126,7 +126,7 @@ export function Hero() {
             href="https://vote.henzi.org"
             target="_blank"
             rel="noopener noreferrer"
-            className="absolute bottom-0 left-1/2 w-[200px] -translate-x-1/2 -rotate-2 border-[3px] border-line bg-brand-green p-4 text-on-accent no-underline shadow-hard-xl transition-transform hover:rotate-0"
+            className="absolute left-[47%] top-[174px] w-[200px] -translate-x-1/2 -rotate-2 border-[3px] border-line bg-brand-green p-4 text-on-accent no-underline shadow-hard-xl transition-transform hover:rotate-0"
           >
             <div className="mono-label flex items-center justify-between text-[10px]">
               VOTE<span>№03</span>
@@ -138,8 +138,8 @@ export function Hero() {
             <div className="font-serif text-xl leading-none">Decide what's next.</div>
           </a>
 
-          <span className="animate-floaty absolute -top-2 right-20 font-mono text-[11px] text-brand-yellow">✦</span>
-          <span className="animate-floaty-slow absolute left-1.5 top-[150px] font-mono text-sm text-brand-purple">✳</span>
+          <span className="animate-floaty absolute -top-3 right-12 font-mono text-[11px] text-brand-yellow">✦</span>
+          <span className="animate-floaty-slow absolute -left-3 top-[120px] font-mono text-sm text-brand-purple">✳</span>
         </div>
       </div>
     </header>
