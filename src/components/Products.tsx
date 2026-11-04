@@ -4,8 +4,8 @@ const products = [
     category: "Real Estate",
     name: "MLS Writer",
     description:
-      "Type an address, get a polished, Fair-Housing-compliant listing in seconds. Plus social posts and blog copy.",
-    bullets: ["Listing in seconds", "Social + blog content", "Compliance built in"],
+      "Type an address, get a polished listing in seconds, with a Fair Housing Act check built in. Plus social posts and blog copy.",
+    bullets: ["Listing in seconds", "Social + blog content", "Fair Housing check built in"],
     cta: "Try it free →",
     href: "https://mlswriter.app",
     accent: "brand-red",

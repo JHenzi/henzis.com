@@ -4,7 +4,7 @@ const faqs = [
   {
     question: "What is MLS Writer?",
     answer:
-      "MLS Writer is an AI-powered tool that generates professional MLS listings in seconds. You provide a property address, and it pulls data from real estate databases, analyzes it, and produces multiple formats of marketing copy — including the MLS listing, Facebook posts, tweets, and blog content — all checked for Fair Housing Act compliance. Try it at mlswriter.app.",
+      "MLS Writer is an AI-powered tool that generates professional MLS listings in seconds. You provide a property address, and it pulls data from real estate databases, analyzes it, and produces multiple formats of marketing copy — including the MLS listing, Facebook posts, tweets, and blog content — each run through a Fair Housing Act check before you publish. Try it at mlswriter.app.",
   },
   {
     question: "What is Pacalaca?",
@@ -27,9 +27,9 @@ const faqs = [
       "VOTE guides your team through scoring each work item on the four WSJF dimensions — Business Value, Time Criticality, Risk Reduction / Opportunity Enablement, and Job Size — using relative sizing (Fibonacci sequence: 1, 2, 3, 5, 8, 13, 20). Everyone votes anonymously, results are revealed simultaneously, the team discusses outliers, and VOTE calculates the final WSJF score. Your backlog is automatically ranked by priority.",
   },
   {
-    question: "What does Fair Housing compliant mean?",
+    question: "What does the Fair Housing Act check do?",
     answer:
-      "The Fair Housing Act prohibits language in listings that discriminates based on race, color, national origin, religion, sex, familial status, or disability. MLS Writer automatically reviews generated content against these standards so every listing you produce is compliant before it goes out.",
+      "The Fair Housing Act prohibits language in listings that discriminates based on race, color, national origin, religion, sex, familial status, or disability. MLS Writer reviews the copy it generates against those standards and flags wording that looks like a problem, so you can fix it before it goes out. It's a drafting aid, not legal advice or a compliance guarantee — you and your broker are still responsible for what you publish.",
   },
   {
     question: "Who is Henzi's Services LLC?",

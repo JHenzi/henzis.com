@@ -16,13 +16,13 @@ export function MLSSpotlight() {
           </h2>
           <p className="mb-5 mt-4 max-w-[40ch] text-[17px] leading-relaxed text-[#000000]">
             Enter a property address and get a ready-to-publish listing — no
-            copywriting skills required. Every draft is checked against Fair
-            Housing rules so you can publish with confidence.
+            copywriting skills required. Every draft is run through a Fair
+            Housing Act check that flags risky language before you publish.
           </p>
           <div className="grid gap-3 sm:grid-cols-2">
             <div className="border-[3px] border-line bg-card p-3.5 shadow-hard">
-              <div className="mono-label text-[11px] text-brand-red">Compliant</div>
-              <div className="mt-1 font-bold">Fair Housing Act, every time</div>
+              <div className="mono-label text-[11px] text-brand-red">Checked</div>
+              <div className="mt-1 font-bold">Runs a Fair Housing Act check</div>
             </div>
             <div className="border-[3px] border-line bg-card p-3.5 shadow-hard">
               <div className="mono-label text-[11px] text-brand-red">Everywhere</div>

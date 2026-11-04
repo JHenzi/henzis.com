@@ -69,7 +69,7 @@ export function Pricing() {
           <ul className="m-0 flex list-none flex-col gap-2 p-0 font-mono text-[12.5px] text-ink">
             <li>✓ Listings in seconds</li>
             <li>✓ Social + blog content</li>
-            <li>✓ Fair Housing compliant</li>
+            <li>✓ Fair Housing Act check</li>
             <li>✓ Works in all major browsers</li>
           </ul>
         </div>

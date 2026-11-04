@@ -27,9 +27,9 @@ const features = [
   },
   {
     icon: Shield,
-    title: "Fair Housing Compliant",
+    title: "Fair Housing Act Check",
     description:
-      "Every piece of content is checked against Fair Housing Act standards so you stay protected.",
+      "Every draft is run through a Fair Housing Act check that flags language the Act prohibits, so you can fix it before it goes out.",
     gradient: "from-green-500 to-emerald-500",
   },
   {
