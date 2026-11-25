@@ -17,6 +17,22 @@ const projects = [
     accentBg: "bg-brand-green",
     accentText: "text-brand-green",
   },
+  {
+    name: "Health and Discovery Companion",
+    repo: "github.com/JHenzi/healthlog-ml",
+    href: withBase("/health-companion"),
+    source: "https://github.com/JHenzi/healthlog-ml",
+    status: "Early access \u00b7 AGPL-3.0",
+    description:
+      "Your iPhone already records sleep, heart rate, HRV, steps and mood. The Companion pulls all of it onto your own server, adds what you log yourself and the world outside \u2014 weather, daylight, holidays \u2014 and compares everything with everything. What survives a strict statistics bar comes back as a plain sentence with the evidence attached. No theory of what's good for you. Just what your own data shows.",
+    bullets: [
+      "106 daily series, each tested against every other, both directions",
+      "Runs locally \u2014 no cloud, no account, no AI APIs",
+      "Every deploy proves health data can't reach the internet",
+    ],
+    accentBg: "bg-brand-blue",
+    accentText: "text-brand-blue",
+  },
 ];
 
 export function OpenSource() {
@@ -85,7 +101,7 @@ export function OpenSource() {
 
                 <div className="border-[3px] border-line bg-paper p-5 shadow-hard">
                   <div className="mono-label text-[11px] text-ink-soft">
-                    [ In my house ]
+                    [ At a glance ]
                   </div>
                   <ul className="mt-3 flex list-none flex-col gap-2.5 p-0 font-mono text-xs leading-relaxed text-ink">
                     {p.bullets.map((b) => (

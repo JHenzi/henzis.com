@@ -41,6 +41,14 @@ export function CommandPalette() {
       action: () => window.location.href = withBase("/intelligent-hvac"),
       category: "Navigation",
     },
+    {
+      id: "health-companion",
+      title: "Health and Discovery Companion",
+      description: "Self-hosted, open-source analysis of your Apple Health data",
+      icon: FileText,
+      action: () => window.location.href = withBase("/health-companion"),
+      category: "Navigation",
+    },
   ];
 
   const filteredCommands = commands.filter(

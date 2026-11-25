@@ -76,6 +76,12 @@ export function Footer() {
                 Intelligent HVAC
               </a>
               <a
+                href={withBase("/health-companion")}
+                className="text-paper no-underline hover:text-brand-yellow"
+              >
+                Health Companion
+              </a>
+              <a
                 href="https://henzi.org"
                 target="_blank"
                 rel="noopener noreferrer"

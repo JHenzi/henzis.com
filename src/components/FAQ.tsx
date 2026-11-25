@@ -37,6 +37,16 @@ const faqs = [
       "It's free under the GPL-3.0 and installs through HACS as a custom repository — the instructions are in the GitHub repo at github.com/JHenzi/IntelligentHVAC. You need Home Assistant with a thermostat it can control and enough recorder history for it to learn from. Everything runs locally: no cloud, no account, nothing to buy. It's in public beta (v1.2.0b2 as of November 2026) and runs in Joe's own home first, so treat it as beta software — there's a fallback automation that raises the heat if the smart start doesn't happen, and a one-tap pause for everything that touches the thermostat.",
   },
   {
+    question: "What is the Health and Discovery Companion?",
+    answer:
+      "The Health and Discovery Companion is a free, open-source app you host yourself. It reads your Apple Health data, plus anything you track yourself and your local weather, and tells you in plain sentences which of them tend to move together in your own data \u2014 each with the number of days behind it and a page of evidence. Only relationships that clear a strict false-discovery bar are shown. It never claims causes and it isn't medical advice. It's a personal open-source project by Joe Henzi under the AGPL-3.0, not a commercial product of Henzi's Services LLC. The full write-up is at henzis.com/health-companion.",
+  },
+  {
+    question: "How do I install the Companion, and what does it cost?",
+    answer:
+      "It's free under the AGPL-3.0. You need a machine that runs Docker (a NAS or home server), an iPhone with the Health Auto Export app, and about twenty minutes \u2014 the quick start is in the GitHub repo at github.com/JHenzi/healthlog-ml. Everything runs on your own hardware: no cloud, no account, no AI APIs, and every deploy runs a check proving the containers holding health data can't reach the internet. It's early access, and it needs time before it says much: relationships need overlapping days of data, so expect the first discoveries after a few weeks.",
+  },
+  {
     question: "What does the Fair Housing Act check do?",
     answer:
       "The Fair Housing Act prohibits language in listings that discriminates based on race, color, national origin, religion, sex, familial status, or disability. MLS Writer reviews the copy it generates against those standards and flags wording that looks like a problem, so you can fix it before it goes out. It's a drafting aid, not legal advice or a compliance guarantee — you and your broker are still responsible for what you publish.",

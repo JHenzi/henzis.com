@@ -3,14 +3,26 @@ import '../styles/global.css';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { CommandPalette } from '@/components/CommandPalette';
-const { title = "Henzi's Services LLC - Tools Built for Humans" } = Astro.props;
+const {
+	title = "Henzi's Services LLC - Tools Built for Humans",
+	description = "Henzi's Services LLC builds tools for humans: MLS Writer, Pacalaca, and VOTE.",
+	canonical,
+	ogTitle,
+	ogDescription,
+	ogImage,
+	jsonLd,
+} = Astro.props;
+
+const canonicalUrl = canonical ? new URL(canonical, 'https://henzis.com').href : undefined;
+const ogImageUrl = ogImage ? new URL(ogImage, 'https://henzis.com').href : undefined;
 ---
 
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="description" content="Henzi's Services LLC builds tools for humans: MLS Writer, Pacalaca, and VOTE." />
+		<meta name="description" content={description} />
+		{canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
 		<link rel="icon" type="image/png" href="/HenziServicesLogo.png" />
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,6 +31,19 @@ const { title = "Henzi's Services LLC - Tools Built for Humans" } = Astro.props;
 			rel="stylesheet"
 		/>
 		<title>{title}</title>
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={ogTitle ?? title} />
+		<meta property="og:description" content={ogDescription ?? description} />
+		{canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+		{ogImageUrl && (
+			<>
+				<meta property="og:image" content={ogImageUrl} />
+				<meta name="twitter:card" content="summary_large_image" />
+			</>
+		)}
+		{jsonLd && (
+			<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+		)}
 	</head>
 	<body class="paper-dots bg-page min-h-screen">
 		<Header client:load />

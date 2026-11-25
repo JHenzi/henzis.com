@@ -1,0 +1,574 @@
+---
+import Layout from '../layouts/main.astro';
+
+const repo = 'https://github.com/JHenzi/healthlog-ml';
+const upstream = 'https://github.com/anym001/healthlog';
+const autoExport = 'https://www.healthyapps.dev/';
+
+const howItWorks = [
+	{
+		label: 'Collects',
+		accent: 'bg-brand-blue',
+		body:
+			'Every Apple Health metric, sent nightly by the Health Auto Export app. Everything you track yourself — counts, 1–10 ratings, times of day, one-tap day tags like worked from home or late meal, a diary. And the world outside: hourly weather and air quality, day length, the moon, public holidays.',
+	},
+	{
+		label: 'Lines it all up',
+		accent: 'bg-brand-green',
+		body:
+			"One number per day per series. A day you didn't log anything stays unknown — never quietly turned into a zero.",
+	},
+	{
+		label: 'Compares everything with everything',
+		accent: 'bg-brand-red',
+		body:
+			'Same day, the next day, and spread over the following week, in both directions. Plus week-on-week and month-on-month changes and weekday rhythms.',
+	},
+	{
+		label: 'Tells you what it found',
+		accent: 'bg-brand-purple',
+		body:
+			'As a sentence, with the number of days behind it, a strength word, a likely range, and an evidence page you can open.',
+	},
+];
+
+const statistics = [
+	{
+		label: 'One false-discovery bar for the whole run',
+		body:
+			'Every test in a nightly run belongs to one Benjamini–Hochberg family at 10%. Only what clears it is shown.',
+	},
+	{
+		label: 'Trends and weekdays removed first',
+		body:
+			"Two things that both rise over the summer, or both dip on Mondays, aren't treated as linked.",
+	},
+	{
+		label: 'Carry-over accounted for',
+		body:
+			"Today looks like yesterday, so 60 days of data isn't 60 independent data points. Sample sizes are adjusted.",
+	},
+	{
+		label: 'Re-checked',
+		body:
+			'A relationship is re-read after removing what else links to both sides, and says whether it holds, fades or grows.',
+	},
+	{
+		label: 'Tested before it ships',
+		body:
+			'No method goes live without a validation suite that plants fake effects and fake confounders in synthetic data and checks that it finds the first and rejects the second.',
+	},
+	{
+		label: 'Association, never cause',
+		body:
+			"The text never says causes or because, and nothing is diagnostic. It's a mirror, not a doctor.",
+	},
+];
+
+const screens = [
+	{
+		label: 'Overview',
+		accent: 'text-brand-red',
+		body:
+			'Rate your day in the evening and look back blind the next morning — yesterday’s rating stays hidden until you answer. Yesterday against your own 30-day usual, a good-day score built from four equally weighted parts, and Momentum: streaks, records and what’s moving up.',
+	},
+	{
+		label: 'Discovery',
+		accent: 'text-brand-blue',
+		body:
+			'The relationships, strongest first, each with its evidence. Patterns that drop below the bar move to an Earlier discoveries list instead of vanishing.',
+	},
+	{
+		label: 'Capture & Trackers',
+		accent: 'text-brand-green',
+		body:
+			'Measure anything. Log from Siri, an NFC tag or the iPhone Action button through Shortcuts, or import history from another tracking app.',
+	},
+	{
+		label: 'My Metrics',
+		accent: 'text-brand-purple',
+		body:
+			'A tile for every series, coloured by where today falls among your own days. The colour means "unusual for you", never "good" or "bad".',
+	},
+];
+
+const stack = [
+	['Language', 'Python (FastAPI, pandas, statsmodels)'],
+	['Database', 'PostgreSQL + TimescaleDB'],
+	['Data in', 'Health Auto Export (iPhone) → HealthLog'],
+	['Front end', 'Server-rendered, installable PWA, optional push reminders'],
+	['API', 'Documented JSON API with scoped tokens, made for Shortcuts'],
+	['Deploy', 'Docker Compose'],
+	['Tests', '342 automated tests, including the statistical validation suite'],
+	['License', 'AGPL-3.0'],
+];
+
+const roadmap = [
+	{
+		label: 'Now',
+		accent: 'bg-brand-green',
+		items: [
+			'Timing against your day: place every logged event against when you woke and when you slept, so timing can be tested without a built-in window.',
+			'Effects that build over a week: distributed-lag models for links that peak days later.',
+			'Phone capture, part 2: one universal "Track" Shortcut, offline logging, and events that span time.',
+		],
+	},
+	{
+		label: 'Next',
+		accent: 'bg-brand-blue',
+		items: [
+			'Within-day effects: coffee → steps over the next few hours, not just day against day.',
+			'Next-day predictions for mood, sleep, HRV and the good-day score — tested in time order only, and they have to beat a naive baseline before they are ever shown.',
+			'A personal good-day score, with weights learned from your own data shown next to the equal-weight standard.',
+			'Evidence intervals and an Explore view for digging into any pair of series yourself.',
+		],
+	},
+	{
+		label: 'Later',
+		accent: 'bg-brand-yellow',
+		items: [
+			'Experiments: n-of-1 trials ("no caffeine after 2 pm for two weeks") with a baseline and confounder checks.',
+			'Diary themes: local embeddings turn recurring diary topics into series, with the entries behind them shown — on your own machine, no AI APIs.',
+			'Imports and export: CSV in from other trackers, and a full export of your own data.',
+			'A native iOS app with App Intents, eventually.',
+		],
+	},
+];
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'SoftwareApplication',
+	name: 'Health and Discovery Companion',
+	alternateName: 'The Companion',
+	applicationCategory: 'HealthApplication',
+	operatingSystem: 'Linux (Docker); iPhone for data collection',
+	description:
+		'Self-hosted, open-source analysis of Apple Health data, self-tracked metrics and local weather. Finds what goes together in your own data and explains it in plain sentences, with the evidence attached. No cloud, no telemetry.',
+	url: 'https://henzis.com/health-companion',
+	license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+	isAccessibleForFree: true,
+	offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+	codeRepository: repo,
+	programmingLanguage: 'Python',
+	isBasedOn: upstream,
+	author: { '@type': 'Person', name: 'Joe Henzi', url: 'https://henzis.com' },
+};
+---
+
+<Layout
+	title="Health and Discovery Companion — Self-Hosted Apple Health Analysis | Henzi's Services"
+	description="Open-source, self-hosted Apple Health analysis. Compares your sleep, HRV, steps, mood, weather and your own logs, and tells you in plain sentences what goes together. No cloud."
+	canonical="/health-companion"
+	ogTitle="Health and Discovery Companion — what goes together in your health data"
+	ogDescription="Self-hosted, open-source Apple Health analysis. Plain sentences, real statistics, no cloud."
+	ogImage="/health-companion/discovery-card.png"
+	jsonLd={jsonLd}
+>
+	<!-- Hero -->
+	<section class="border-b-[3px] border-line bg-mls-gradient">
+		<div class="mx-auto max-w-[1180px] px-4 py-[70px] md:px-7">
+			<div class="max-w-[62ch]">
+				<div class="mono-label text-xs text-[#1B1712]">[ Open source · built for my own house ]</div>
+				<h1 class="mt-3.5 text-[clamp(36px,5.2vw,60px)] font-extrabold leading-none tracking-[-0.02em]">
+					Health and Discovery
+					<br />
+					<span class="serif-accent">Companion.</span>
+				</h1>
+				<p class="mt-5 text-[19px] leading-relaxed text-[#1B1712]">
+					What goes together in <em>your</em> health data — in plain sentences, on your
+					own server. Apple Health, whatever you track yourself and the weather
+					outside, all compared with each other, with the evidence attached.
+				</p>
+
+				<div class="mt-7 flex flex-wrap gap-3">
+					<a
+						href={repo}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-line bg-ink px-5 py-3 text-xs tracking-[0.06em] text-paper no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs"
+					>
+						Source on GitHub →
+					</a>
+					<a
+						href="#roadmap"
+						class="mono-label inline-block border-[3px] border-line bg-card px-5 py-3 text-xs tracking-[0.06em] text-ink no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs"
+					>
+						Roadmap
+					</a>
+					<a
+						href={`${repo}/issues`}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-line bg-card px-5 py-3 text-xs tracking-[0.06em] text-ink no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs"
+					>
+						Issues
+					</a>
+				</div>
+
+				<dl class="mt-8 grid gap-3 sm:grid-cols-3">
+					<div class="border-[3px] border-line bg-card p-3.5 shadow-hard">
+						<dt class="mono-label text-[11px] text-ink-soft">Status</dt>
+						<dd class="mt-1 font-bold">Early access</dd>
+					</div>
+					<div class="border-[3px] border-line bg-card p-3.5 shadow-hard">
+						<dt class="mono-label text-[11px] text-ink-soft">License</dt>
+						<dd class="mt-1 font-bold">AGPL-3.0</dd>
+					</div>
+					<div class="border-[3px] border-line bg-card p-3.5 shadow-hard">
+						<dt class="mono-label text-[11px] text-ink-soft">Install</dt>
+						<dd class="mt-1 font-bold">Docker Compose, your own machine</dd>
+					</div>
+				</dl>
+			</div>
+
+			<div class="mt-9 max-w-[700px] border-[3px] border-line bg-card p-3 shadow-hard-xl">
+				<img
+					src="/health-companion/discovery-card.png"
+					width="682"
+					height="124"
+					alt="A discovery: higher feeling peaceful tends to be followed by higher day length the next day — 34 days, strong."
+					class="block w-full border-2 border-line"
+				/>
+				<span class="mono-label mt-3 inline-block border-2 border-line bg-paper px-2 py-1 text-[11px] tracking-[0.1em] text-ink-soft">
+					[ a real discovery · my own data ]
+				</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- The problem -->
+	<section class="mx-auto max-w-[1180px] px-4 pb-10 pt-[70px] md:px-7">
+		<div class="grid gap-11 lg:grid-cols-[1.1fr_1fr]">
+			<div class="max-w-[62ch]">
+				<div class="mono-label text-xs text-brand-red">[ The problem ]</div>
+				<h2 class="mt-3.5 text-[clamp(30px,4vw,44px)] font-extrabold leading-none tracking-[-0.02em]">
+					Health apps pick the answer first.
+					<br />
+					<span class="serif-accent text-brand-red">This one just measures.</span>
+				</h2>
+				<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+					My watch and phone collect a mountain of numbers: sleep stages, resting heart
+					rate, HRV, steps, workouts, mood. The Health app draws each one as its own
+					chart. What it never tells me is how they relate. Do I sleep better after
+					more steps? Does a late meal show up in my HRV? Does the weather matter at
+					all?
+				</p>
+				<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+					The apps that do try to answer usually decided in advance what "good" looks
+					like and score you against it. And they want your data in their cloud to do
+					it.
+				</p>
+				<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+					I wanted the opposite: my data, on my own hardware, and an engine with
+					<strong>no opinion</strong> about what should matter.
+				</p>
+			</div>
+
+			<div class="self-start border-[3px] border-line bg-paper-2 p-6 shadow-hard-xl">
+				<div class="mono-label text-[11px] text-ink-soft">[ What an answer looks like ]</div>
+				<p class="serif-accent mt-4 text-[24px] leading-tight">
+					"Higher steps tends to be followed by higher sleep (total) over the next days,
+					most around 3 days later (80 days, moderate)."
+				</p>
+				<p class="mt-4 text-[15px] leading-relaxed text-ink-soft">
+					The days behind it, a strength word, and a link to the evidence. No score out
+					of ten, no advice, no theory of what's good for you.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- How it works -->
+	<section class="mx-auto max-w-[1180px] px-4 py-10 md:px-7">
+		<div class="mono-label text-xs text-ink-soft">[ What it is ]</div>
+		<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+			Four jobs, one self-hosted app.
+		</h2>
+
+		<div class="mt-8 grid gap-6 md:grid-cols-2">
+			{howItWorks.map((item) => (
+				<div class="relative border-[3px] border-line bg-card p-6 shadow-hard-xl transition-transform hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-hard-md">
+					<div class={`-mx-6 -mt-6 mb-5 h-2.5 border-b-[3px] border-line ${item.accent}`} />
+					<div class="mono-label text-[11px] tracking-[0.12em] text-ink-soft">
+						{item.label}
+					</div>
+					<p class="mt-2 text-[15.5px] leading-normal text-ink-soft">{item.body}</p>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<!-- Honest statistics -->
+	<section class="border-y-[3px] border-line bg-paper-2">
+		<div class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+			<div class="max-w-[62ch]">
+				<div class="mono-label text-xs text-brand-blue">[ Honest statistics, on purpose ]</div>
+				<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+					Comparing 106 series means thousands of tests.
+					<br />
+					<span class="serif-accent text-brand-blue">Some will look impressive by chance.</span>
+				</h2>
+				<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+					Most hobby dashboards show you those anyway. The Companion is built not to —
+					and there's no curated list of "things that affect sleep" behind it either. If
+					your mood moves with day length, that counts as much as anything a wellness
+					app would have picked.
+				</p>
+			</div>
+
+			<div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+				{statistics.map((item) => (
+					<div class="border-[3px] border-line bg-card p-6 shadow-hard-lg">
+						<div class="mono-label text-[11px] text-brand-blue">{item.label}</div>
+						<p class="mt-2 text-[15.5px] leading-normal text-ink-soft">{item.body}</p>
+					</div>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<!-- What you see -->
+	<section class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+		<div class="mono-label text-xs text-ink-soft">[ What you see ]</div>
+		<h2 class="mt-3.5 max-w-[48ch] text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+			Four screens, and a colour that means
+			<span class="serif-accent text-brand-purple"> "unusual for you."</span>
+		</h2>
+
+		<div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,420px)_1fr]">
+			<div class="space-y-6">
+				<div class="border-[3px] border-line bg-card p-3 shadow-hard-xl">
+					<img
+						src="/health-companion/overview-score.png"
+						width="674"
+						height="246"
+						alt="Yesterday's score: 53 out of 100, with bars for active, sleep, water and mood."
+						class="block w-full border-2 border-line"
+						loading="lazy"
+					/>
+					<span class="mono-label mt-3 inline-block border-2 border-line bg-paper px-2 py-1 text-[11px] tracking-[0.1em] text-ink-soft">
+						[ overview · good-day score ]
+					</span>
+				</div>
+				<div class="border-[3px] border-line bg-card p-3 shadow-hard-xl">
+					<img
+						src="/health-companion/metrics-sleep-tiles.png"
+						width="678"
+						height="625"
+						alt="My Metrics: sleep tiles with sparklines, each coloured low, usual or high for you."
+						class="block w-full border-2 border-line"
+						loading="lazy"
+					/>
+					<span class="mono-label mt-3 inline-block border-2 border-line bg-paper px-2 py-1 text-[11px] tracking-[0.1em] text-ink-soft">
+						[ my metrics · sleep tiles ]
+					</span>
+				</div>
+			</div>
+
+			<div class="space-y-4">
+				{screens.map((item) => (
+					<div class="border-[3px] border-line bg-card p-5 shadow-hard">
+						<div class={`mono-label text-[11px] ${item.accent}`}>{item.label}</div>
+						<p class="mt-1.5 text-[15.5px] leading-normal text-ink-soft">{item.body}</p>
+					</div>
+				))}
+				<div class="border-[3px] border-line bg-card p-3 shadow-hard-xl">
+					<img
+						src="/health-companion/metric-detail-cortisol.png"
+						width="1006"
+						height="1224"
+						alt="A self-tracked series' page: 60-day sparkline, 30-day calendar and weekday averages."
+						class="block w-full border-2 border-line"
+						loading="lazy"
+					/>
+					<span class="mono-label mt-3 inline-block border-2 border-line bg-paper px-2 py-1 text-[11px] tracking-[0.1em] text-ink-soft">
+						[ one series · sparkline, calendar, weekdays ]
+					</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Privacy -->
+	<section class="border-y-[3px] border-line bg-[color-mix(in_srgb,var(--green)_9%,var(--paper))]">
+		<div class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+			<div class="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+				<div class="max-w-[62ch]">
+					<div class="mono-label text-xs text-brand-green">[ Privacy ]</div>
+					<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+						Enforced,
+						<span class="serif-accent text-brand-green"> not promised.</span>
+					</h2>
+					<ul class="mt-5 flex list-none flex-col gap-3 p-0 text-[16.5px] leading-relaxed text-ink-soft">
+						<li>
+							✦ Everything runs on your own machine: a NAS, a home server, an Unraid
+							box.
+						</li>
+						<li>
+							✦ <strong>No telemetry, no cloud, no AI APIs.</strong> The Companion makes
+							no outbound calls.
+						</li>
+						<li>
+							✦ The two opt-in exceptions — weather and phone reminders — go out
+							through a separate container that holds no health data and has no
+							database access. Your location is rounded to roughly 10&nbsp;km before it
+							leaves.
+						</li>
+						<li>
+							✦ Everything that holds health data sits on an internal network with no
+							route out, and <strong>every deploy runs a check that proves it</strong>
+							can't reach the internet.
+						</li>
+						<li>✦ Diary text is never analysed and never logged.</li>
+					</ul>
+				</div>
+
+				<div class="self-start border-[3px] border-line bg-card p-6 shadow-hard-xl">
+					<p class="serif-accent text-[26px] leading-tight">
+						"A promise about privacy is worth what the test suite says it's worth."
+					</p>
+					<div class="mono-label mt-4 text-[11px] text-ink-soft">
+						Design rule · the Companion
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Built on HealthLog + stack -->
+	<section class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+		<div class="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+			<div class="max-w-[62ch]">
+				<div class="mono-label text-xs text-ink-soft">[ Built on HealthLog ]</div>
+				<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+					Someone else solved the ingest.
+					<span class="serif-accent"> So I sent fixes back.</span>
+				</h2>
+				<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+					The Companion stands on
+					<a
+						href={upstream}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="underline decoration-2 underline-offset-2 hover:text-brand-blue"
+					>HealthLog</a>
+					by anym001, an open-source pipeline that gets Apple Health data into
+					TimescaleDB. HealthLog does the ingest; the Companion only reads from it and
+					keeps its own data separate.
+				</p>
+				<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+					Six of my pull requests have been merged upstream, including State of Mind
+					(mood) parsing, a time-zone fix, and support for heart-rate notifications and
+					ECGs. Fixes that belong in the pipeline go to the pipeline.
+				</p>
+			</div>
+
+			<div class="self-start overflow-x-auto border-[3px] border-line bg-card shadow-hard-xl">
+				<table class="w-full border-collapse text-left">
+					<caption class="mono-label border-b-[3px] border-line bg-paper-2 px-5 py-3 text-left text-[11px] text-ink-soft">
+						Under the hood
+					</caption>
+					<tbody>
+						{stack.map(([k, v]) => (
+							<tr class="border-b-2 border-line/20 last:border-b-0">
+								<th scope="row" class="px-5 py-3 align-top text-[15px] font-bold">{k}</th>
+								<td class="px-5 py-3 text-[15px] text-ink-soft">{v}</td>
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<!-- Roadmap -->
+	<section id="roadmap" class="border-y-[3px] border-line bg-paper-2">
+		<div class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+			<div class="max-w-[62ch]">
+				<div class="mono-label text-xs text-ink-soft">[ Roadmap ]</div>
+				<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+					Small slices, used on real data
+					<span class="serif-accent text-brand-green"> before the next one starts.</span>
+				</h2>
+				<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+					Already shipped: every Apple Health metric with per-metric settings, your own
+					trackers, outside data, the discovery engine with its re-checks and Earlier
+					discoveries list, the good-day score, day ratings, Momentum, sleep timing, the
+					installable phone app, and the privacy checks in CI. What's ahead:
+				</p>
+			</div>
+
+			<div class="mt-8 grid gap-6 md:grid-cols-3">
+				{roadmap.map((col) => (
+					<div class="relative border-[3px] border-line bg-card p-6 shadow-hard-xl">
+						<div class={`-mx-6 -mt-6 mb-5 h-2.5 border-b-[3px] border-line ${col.accent}`} />
+						<div class="mono-label text-[11px] tracking-[0.12em] text-ink-soft">
+							{col.label}
+						</div>
+						<ul class="mt-3 flex list-none flex-col gap-2.5 p-0 text-[15px] leading-normal text-ink-soft">
+							{col.items.map((i) => <li>✦ {i}</li>)}
+						</ul>
+					</div>
+				))}
+			</div>
+
+			<p class="mt-6 max-w-[62ch] text-[15px] leading-relaxed text-ink-soft">
+				Every statistical method ships with a validation suite or it doesn't ship.
+			</p>
+		</div>
+	</section>
+
+	<!-- CTA -->
+	<section class="border-t-[3px] border-line bg-ink text-paper">
+		<div class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+			<div class="max-w-[62ch]">
+				<div class="mono-label text-xs text-brand-yellow">[ Try it ]</div>
+				<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+					Twenty minutes to install.
+					<span class="serif-accent text-brand-yellow"> A few weeks to say anything.</span>
+				</h2>
+				<p class="mt-4 text-[17px] leading-relaxed text-paper/80">
+					You need a machine with Docker, an iPhone with
+					<a
+						href={autoExport}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="underline decoration-2 underline-offset-2 hover:text-brand-yellow"
+					>Health Auto Export</a>, and about twenty minutes. The quick start is in the
+					README.
+				</p>
+				<p class="mt-4 text-[17px] leading-relaxed text-paper/80">
+					A heads-up: it needs time. Relationships need overlapping days of data, and
+					the engine stays quiet rather than guess. Expect the first discoveries after a
+					few weeks, more after a couple of months.
+				</p>
+				<div class="mt-7 flex flex-wrap gap-3">
+					<a
+						href={repo}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-paper bg-brand-yellow px-5 py-3 text-xs tracking-[0.06em] text-[#1B1712] no-underline transition-transform hover:translate-x-px hover:translate-y-px"
+					>
+						Quick start →
+					</a>
+					<a
+						href={`${repo}/issues`}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-paper px-5 py-3 text-xs tracking-[0.06em] text-paper no-underline transition-transform hover:translate-x-px hover:translate-y-px"
+					>
+						Open an issue
+					</a>
+				</div>
+				<p class="mt-7 text-[15px] leading-relaxed text-paper/60">
+					The Companion is free software under the AGPL-3.0, built and maintained by Joe
+					Henzi. It is a personal open-source project, not one of Henzi's Services LLC's
+					commercial products — there is no account, no cloud service and nothing to
+					buy. It is a personal analysis tool, not a medical device: it reports
+					associations in your own data, and it does not diagnose, treat or give medical
+					advice.
+				</p>
+			</div>
+		</div>
+	</section>
+</Layout>

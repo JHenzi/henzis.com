@@ -80,9 +80,35 @@ const stack = [
 	'CodeQL',
 	'Claude Code',
 ];
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'SoftwareApplication',
+	name: 'Intelligent HVAC',
+	applicationCategory: 'HomeAutomationApplication',
+	operatingSystem: 'Home Assistant',
+	description:
+		"A Home Assistant integration that learns a home's thermal behavior \u2014 its heat-loss rate and furnace power \u2014 from the thermostat history already in Home Assistant, then starts the heat so the house hits its target at wake-up and flags when opening a window beats running the AC. Runs entirely locally.",
+	url: 'https://henzis.com/intelligent-hvac',
+	license: 'https://www.gnu.org/licenses/gpl-3.0.html',
+	isAccessibleForFree: true,
+	offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+	codeRepository: repo,
+	programmingLanguage: 'Python',
+	softwareVersion: '1.2.0b2',
+	author: { '@type': 'Person', name: 'Joe Henzi', url: 'https://henzis.com' },
+};
 ---
 
-<Layout title="Intelligent HVAC - Henzi's Services LLC">
+<Layout
+	title="Intelligent HVAC \u2014 Home Assistant Integration That Learns Your House | Henzi's Services"
+	description="Open-source Home Assistant integration that measures how fast your house loses heat and how strong your furnace is, then starts the heat so you wake up warm. Local, GPL-3.0, installable through HACS."
+	canonical="/intelligent-hvac"
+	ogTitle="Intelligent HVAC \u2014 a Home Assistant integration that learns your house"
+	ogDescription="Measures your home's heat-loss rate and furnace power, then times the heat-up. 4.3 min average error. Local, open source, no cloud."
+	ogImage="/intelligent-hvac-dashboard.png"
+	jsonLd={jsonLd}
+>
 	<!-- Hero -->
 	<section class="border-b-[3px] border-line bg-mls-gradient">
 		<div class="mx-auto max-w-[1180px] px-4 py-[70px] md:px-7">
