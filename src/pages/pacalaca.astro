@@ -1,0 +1,460 @@
+---
+import Layout from '../layouts/main.astro';
+
+const app = 'https://pacalaca.app';
+const features = `${app}/features`;
+const alpaca = 'https://alpaca.markets';
+
+const problems = [
+	{
+		label: 'Returns that are really cash movement',
+		accent: 'bg-brand-red',
+		body:
+			"Deposit $500 and most apps will happily show you a bigger number and call it performance. You learn nothing about whether your investments actually grew.",
+	},
+	{
+		label: 'Trade screens that bury the part that matters',
+		accent: 'bg-brand-yellow',
+		body:
+			'What you will actually spend, what you will actually receive, and the warnings that apply — those belong in front of you before you submit, not three taps deep.',
+	},
+	{
+		label: 'One answer, four screens',
+		accent: 'bg-brand-blue',
+		body:
+			'Holdings here, activity there, open orders somewhere else, each with its own vocabulary. A thirty-second check-in turns into a scavenger hunt.',
+	},
+	{
+		label: 'A subscription to look at your own money',
+		accent: 'bg-brand-purple',
+		body:
+			'Clear numbers about what you already own should not be a membership tier. Pacalaca is free, and there is no card to enter.',
+	},
+];
+
+const screens = [
+	{
+		label: 'Holdings',
+		accent: 'text-brand-green',
+		body:
+			'Return first, in type large enough to read at arm’s length. Market value, weight and today’s move stay on the same card, so you never open a detail panel to find the number you came for. Cards or grid, sorted however you like.',
+	},
+	{
+		label: 'Performance',
+		accent: 'text-brand-blue',
+		body:
+			'One line, flow-adjusted: deposits and withdrawals are taken out, so the shape of the chart is your investments and nothing else. Time-weighted return underneath, over any window from a day to all of it.',
+	},
+	{
+		label: 'Benchmarks',
+		accent: 'text-brand-purple',
+		body:
+			'Pick what you want to be measured against — an index, a commodity, a currency, a basket proxy — and the comparison and the stats follow your choice and your timeframe.',
+	},
+	{
+		label: 'Compare',
+		accent: 'text-brand-yellow',
+		body:
+			'Put your own holdings next to each other and next to anything else, normalized to 100 at the start of the window, with a table of what each one actually did.',
+	},
+	{
+		label: 'Activity and open orders',
+		accent: 'text-brand-red',
+		body:
+			'Events described in words rather than codes, filtered and paginated so a long history stays usable. Open orders are visible, and eligible ones can be cancelled from the app.',
+	},
+	{
+		label: 'Trading, in four stages',
+		accent: 'text-brand-green',
+		body:
+			'Find, amount, preview, confirm. Estimated spend, proceeds, margin-use warnings and the gain or loss on a sell are all on the preview, before anything is submitted.',
+	},
+];
+
+const boundaries = [
+	[
+		'Alpaca is the broker',
+		'Pacalaca is not a broker-dealer. Your account, your money and every execution stay with Alpaca. You can always use Alpaca directly.',
+	],
+	[
+		'You authorize the connection',
+		'Pacalaca reads your account and places orders at your direction, through a connection you grant and can revoke. Alpaca does not warrant that Pacalaca will work as advertised.',
+	],
+	[
+		'No advice, no bots',
+		'Nothing here recommends what to buy. There is no algorithm trading on your behalf and no model picking positions. You decide; the app makes the decision legible.',
+	],
+	[
+		'Free, and not a subscription',
+		'No card, no membership tier, no paywall over your own numbers.',
+	],
+];
+
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'SoftwareApplication',
+	name: 'Pacalaca',
+	alternateName: 'Pacalaca.app',
+	applicationCategory: 'FinanceApplication',
+	operatingSystem: 'Web',
+	description:
+		'A human-first investing app for self-directed investors with Alpaca brokerage accounts. Flow-adjusted performance, benchmark comparison, return-first holdings and a four-stage trade review. Free, no subscription. Not a broker-dealer and not investment advice; brokerage services and execution by Alpaca.',
+	url: 'https://henzis.com/pacalaca',
+	sameAs: [app],
+	isAccessibleForFree: true,
+	offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+	publisher: { '@type': 'Organization', name: "Henzi's Services LLC", url: 'https://henzis.com' },
+};
+---
+
+<Layout
+	title="Pacalaca — Investing for Humans | Henzi's Services"
+	description="Pacalaca is a free, human-first investing app for Alpaca accounts: flow-adjusted performance, benchmark comparison, return-first holdings and a trade review that shows the numbers before you submit."
+	canonical="/pacalaca"
+	ogTitle="Pacalaca — investing for humans"
+	ogDescription="Flow-adjusted performance, real benchmarks, and a trade preview that doesn't hide the total. Free, works with Alpaca."
+	ogImage="/pacalaca/portfolio-value.png"
+	jsonLd={jsonLd}
+>
+	<!-- Hero -->
+	<section class="border-b-[3px] border-line bg-mls-gradient">
+		<div class="mx-auto max-w-[1180px] px-4 py-[70px] md:px-7">
+			<div class="max-w-[62ch]">
+				<div class="mono-label text-xs text-[#1B1712]">[ Pacalaca · free, works with Alpaca ]</div>
+				<h1 class="mt-3.5 text-[clamp(36px,5.2vw,60px)] font-extrabold leading-none tracking-[-0.02em]">
+					Investing for
+					<br />
+					<span class="serif-accent">humans.</span>
+				</h1>
+				<p class="mt-5 text-[19px] leading-relaxed text-[#1B1712]">
+					Every other platform assumes you already know what you're doing. Pacalaca is
+					built for everyone else: a calm screen that tells you what your money did,
+					what it did compared to the market, and exactly what a trade will cost —
+					before you place it.
+				</p>
+
+				<div class="mt-7 flex flex-wrap gap-3">
+					<a
+						href={app}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-line bg-brand-blue px-5 py-3 text-xs tracking-[0.06em] text-on-accent no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs"
+					>
+						Get started free →
+					</a>
+					<a
+						href={features}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-line bg-card px-5 py-3 text-xs tracking-[0.06em] text-ink no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs"
+					>
+						Feature list
+					</a>
+					<a
+						href="#screens"
+						class="mono-label inline-block border-[3px] border-line bg-card px-5 py-3 text-xs tracking-[0.06em] text-ink no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs"
+					>
+						See the screens
+					</a>
+				</div>
+
+				<dl class="mt-8 grid gap-3 sm:grid-cols-3">
+					<div class="border-[3px] border-line bg-card p-3.5 shadow-hard">
+						<dt class="mono-label text-[11px] text-ink-soft">Price</dt>
+						<dd class="mt-1 font-bold">Free — no card</dd>
+					</div>
+					<div class="border-[3px] border-line bg-card p-3.5 shadow-hard">
+						<dt class="mono-label text-[11px] text-ink-soft">Broker</dt>
+						<dd class="mt-1 font-bold">Your own Alpaca account</dd>
+					</div>
+					<div class="border-[3px] border-line bg-card p-3.5 shadow-hard">
+						<dt class="mono-label text-[11px] text-ink-soft">Platform</dt>
+						<dd class="mt-1 font-bold">Web, built mobile-first</dd>
+					</div>
+				</dl>
+			</div>
+
+			<div class="mt-9 max-w-[760px] border-[3px] border-line bg-card p-3 shadow-hard-xl">
+				<img
+					src="/pacalaca/portfolio-value.png"
+					width="945"
+					height="465"
+					alt="Current portfolio value with a one-month chart labelled flow-adjusted return, excludes deposits and withdrawals, and timeframe buttons from 1D to ALL."
+					class="block w-full border-2 border-line"
+				/>
+				<span class="mono-label mt-3 inline-block border-2 border-line bg-paper px-2 py-1 text-[11px] tracking-[0.1em] text-ink-soft">
+					[ performance · a real account, one afternoon in November ]
+				</span>
+			</div>
+		</div>
+	</section>
+
+	<!-- The problem -->
+	<section class="mx-auto max-w-[1180px] px-4 pb-10 pt-[70px] md:px-7">
+		<div class="grid gap-11 lg:grid-cols-[1.1fr_1fr]">
+			<div class="max-w-[62ch]">
+				<div class="mono-label text-xs text-brand-red">[ The problem ]</div>
+				<h2 class="mt-3.5 text-[clamp(30px,4vw,44px)] font-extrabold leading-none tracking-[-0.02em]">
+					Brokerage apps are built for people
+					<br />
+					<span class="serif-accent text-brand-red">who already speak the language.</span>
+				</h2>
+				<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+					If you put a few hundred dollars into the market, the tools you get are either
+					a trading terminal in miniature — candles, chains, Greeks — or a bright card
+					that congratulates you without explaining anything. Neither answers the only
+					two questions most people actually have.
+				</p>
+				<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+					<strong>Did my investments grow?</strong> Not "is the balance bigger" — that
+					goes up when you deposit. And <strong>what is this trade going to cost me?</strong>
+					In dollars, on the screen, before I tap the button.
+				</p>
+				<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+					Pacalaca is a front end for an account you already own at
+					<a
+						href={alpaca}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="underline decoration-2 underline-offset-2 hover:text-brand-blue"
+					>Alpaca</a>. It adds no fees, no algorithm and no opinion — only a clearer view
+					of the numbers that are already yours.
+				</p>
+			</div>
+
+			<div class="self-start border-[3px] border-line bg-paper-2 p-6 shadow-hard-xl">
+				<div class="mono-label text-[11px] text-ink-soft">[ The design rule ]</div>
+				<p class="serif-accent mt-4 text-[24px] leading-tight">
+					"Everything you need. Nothing you don't."
+				</p>
+				<p class="mt-4 text-[15px] leading-relaxed text-ink-soft">
+					No jargon, no finance-bro theater, no bots making decisions for you. If a
+					number is on the screen, it should be one you can act on — and you should be
+					able to say in a sentence what it means.
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- What it fixes -->
+	<section class="mx-auto max-w-[1180px] px-4 py-10 md:px-7">
+		<div class="mono-label text-xs text-ink-soft">[ What it fixes ]</div>
+		<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+			Four habits of investing apps,
+			<span class="serif-accent"> deliberately broken.</span>
+		</h2>
+
+		<div class="mt-8 grid gap-6 md:grid-cols-2">
+			{problems.map((item) => (
+				<div class="relative border-[3px] border-line bg-card p-6 shadow-hard-xl transition-transform hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-hard-md">
+					<div class={`-mx-6 -mt-6 mb-5 h-2.5 border-b-[3px] border-line ${item.accent}`} />
+					<div class="mono-label text-[11px] tracking-[0.12em] text-ink-soft">
+						{item.label}
+					</div>
+					<p class="mt-2 text-[15.5px] leading-normal text-ink-soft">{item.body}</p>
+				</div>
+			))}
+		</div>
+	</section>
+
+	<!-- Flow-adjusted -->
+	<section class="border-y-[3px] border-line bg-paper-2">
+		<div class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+			<div class="grid gap-10 lg:grid-cols-[1.05fr_1fr]">
+				<div class="max-w-[62ch]">
+					<div class="mono-label text-xs text-brand-blue">[ Flow-adjusted, by default ]</div>
+					<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+						A balance going up
+						<br />
+						<span class="serif-accent text-brand-blue">is not a return.</span>
+					</h2>
+					<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+						Every performance number in Pacalaca takes your deposits and withdrawals
+						out first. The chart answers one question — what did the investments
+						themselves do over this window — and the returns underneath it are
+						time-weighted, so adding money mid-month doesn't quietly flatter or punish
+						the result.
+					</p>
+					<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+						The same correction runs through the benchmark comparison. When your line
+						is plotted against the Russell 2000, both sides are normalized and your
+						cash flows are removed, so "did I beat it" is a question the picture can
+						actually answer.
+					</p>
+					<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+						Benchmarks are a choice, not a default someone made for you: indexes,
+						materials and commodities, currencies, crypto proxies, baskets. The stats
+						follow whatever you pick and whatever window you're looking at.
+					</p>
+				</div>
+
+				<div class="self-start border-[3px] border-line bg-card p-3 shadow-hard-xl">
+					<img
+						src="/pacalaca/benchmark-comparison.png"
+						width="937"
+						height="591"
+						alt="Benchmark Comparison: category tabs for indexes, materials, currencies, crypto proxies and baskets, with the Russell 2000 selected and plotted against the portfolio line."
+						class="block w-full border-2 border-line"
+						loading="lazy"
+					/>
+					<span class="mono-label mt-3 inline-block border-2 border-line bg-paper px-2 py-1 text-[11px] tracking-[0.1em] text-ink-soft">
+						[ benchmark · pick what you're measured against ]
+					</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Screens -->
+	<section id="screens" class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+		<div class="mono-label text-xs text-ink-soft">[ What you see ]</div>
+		<h2 class="mt-3.5 max-w-[48ch] text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+			The number you came for,
+			<span class="serif-accent text-brand-green"> in the size you can read.</span>
+		</h2>
+		<p class="mt-4 max-w-[62ch] text-[17px] leading-relaxed text-ink-soft">
+			Holdings lead with return — green or red, percentage and dollars — and keep market
+			value, portfolio weight and today's move on the same card. Switch between big
+			cards and a denser grid depending on how many positions you hold, and sort by
+			weight, return or whatever you're thinking about.
+		</p>
+
+		<div class="mt-8 grid items-start gap-8 lg:grid-cols-[minmax(0,440px)_1fr]">
+			<div class="space-y-6">
+				<div class="border-[3px] border-line bg-card p-3 shadow-hard-xl">
+					<img
+						src="/pacalaca/holdings-cards.png"
+						width="933"
+						height="904"
+						alt="Holdings as full-width cards: each shows overall return as a large percentage and dollar figure, with ticker, market value, portfolio weight and today's move."
+						class="block w-full border-2 border-line"
+						loading="lazy"
+					/>
+					<span class="mono-label mt-3 inline-block border-2 border-line bg-paper px-2 py-1 text-[11px] tracking-[0.1em] text-ink-soft">
+						[ holdings · cards ]
+					</span>
+				</div>
+				<div class="border-[3px] border-line bg-card p-3 shadow-hard-xl">
+					<img
+						src="/pacalaca/holdings-grid.png"
+						width="936"
+						height="906"
+						alt="The same holdings in a three-column grid, sorted by portfolio weight, high to low."
+						class="block w-full border-2 border-line"
+						loading="lazy"
+					/>
+					<span class="mono-label mt-3 inline-block border-2 border-line bg-paper px-2 py-1 text-[11px] tracking-[0.1em] text-ink-soft">
+						[ holdings · grid ]
+					</span>
+				</div>
+			</div>
+
+			<div class="space-y-4">
+				{screens.map((item) => (
+					<div class="border-[3px] border-line bg-card p-5 shadow-hard">
+						<div class={`mono-label text-[11px] ${item.accent}`}>{item.label}</div>
+						<p class="mt-1.5 text-[15.5px] leading-normal text-ink-soft">{item.body}</p>
+					</div>
+				))}
+				<div class="border-[3px] border-line bg-card p-3 shadow-hard-xl">
+					<img
+						src="/pacalaca/compare-performance.png"
+						width="930"
+						height="682"
+						alt="Compare Performance: four series normalized to 100 over one month, with a table of one-month return, start price and end price for each."
+						class="block w-full border-2 border-line"
+						loading="lazy"
+					/>
+					<span class="mono-label mt-3 inline-block border-2 border-line bg-paper px-2 py-1 text-[11px] tracking-[0.1em] text-ink-soft">
+						[ compare · holdings against anything else ]
+					</span>
+				</div>
+			</div>
+		</div>
+
+		<p class="mt-6 max-w-[62ch] text-[15px] leading-relaxed text-ink-soft">
+			The screenshots on this page come from a real account on an ordinary afternoon,
+			including a month the market spent going sideways and down. They are a picture of
+			the software, not a performance claim, and certainly not a suggestion about what
+			to own.
+		</p>
+	</section>
+
+	<!-- Boundaries -->
+	<section class="border-y-[3px] border-line bg-[color-mix(in_srgb,var(--green)_9%,var(--paper))]">
+		<div class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+			<div class="grid gap-10 lg:grid-cols-[1.1fr_1fr]">
+				<div class="max-w-[62ch]">
+					<div class="mono-label text-xs text-brand-green">[ Where the lines are ]</div>
+					<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+						A better window
+						<span class="serif-accent text-brand-green"> onto your own account.</span>
+					</h2>
+					<p class="mt-4 text-[17px] leading-relaxed text-ink-soft">
+						Pacalaca does not hold your money and never touches it. It connects to the
+						Alpaca account you opened, shows you what is in it, and sends the orders you
+						choose to place. Nothing moves without you.
+					</p>
+					<ul class="mt-5 flex list-none flex-col gap-3 p-0 text-[16.5px] leading-relaxed text-ink-soft">
+						{boundaries.map(([k, v]) => (
+							<li>✦ <strong>{k}.</strong> {v}</li>
+						))}
+					</ul>
+				</div>
+
+				<div class="self-start border-[3px] border-line bg-card p-6 shadow-hard-xl">
+					<p class="serif-accent text-[26px] leading-tight">
+						"Not a broker-dealer. Not investment advice. Brokerage services and trade
+						execution by Alpaca."
+					</p>
+					<div class="mono-label mt-4 text-[11px] text-ink-soft">
+						The first line of the README
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- CTA -->
+	<section class="border-t-[3px] border-line bg-ink text-paper">
+		<div class="mx-auto max-w-[1180px] px-4 py-[60px] md:px-7">
+			<div class="max-w-[62ch]">
+				<div class="mono-label text-xs text-brand-yellow">[ Try it ]</div>
+				<h2 class="mt-3.5 text-[clamp(28px,3.6vw,40px)] font-extrabold leading-none tracking-[-0.02em]">
+					Free to start.
+					<span class="serif-accent text-brand-yellow"> No card, no catch.</span>
+				</h2>
+				<p class="mt-4 text-[17px] leading-relaxed text-paper/80">
+					You need an Alpaca brokerage account and an email address. Connecting takes a
+					couple of minutes, the connection is one you grant and can revoke, and you can
+					keep using Alpaca directly whenever you want.
+				</p>
+				<div class="mt-7 flex flex-wrap gap-3">
+					<a
+						href={app}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-paper bg-brand-yellow px-5 py-3 text-xs tracking-[0.06em] text-[#1B1712] no-underline transition-transform hover:translate-x-px hover:translate-y-px"
+					>
+						Get started free →
+					</a>
+					<a
+						href={features}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="mono-label inline-block border-[3px] border-paper px-5 py-3 text-xs tracking-[0.06em] text-paper no-underline transition-transform hover:translate-x-px hover:translate-y-px"
+					>
+						Full feature list
+					</a>
+				</div>
+				<p class="mt-7 text-[15px] leading-relaxed text-paper/60">
+					Pacalaca is a product of Henzi's Services LLC. It is not a broker-dealer and
+					does not provide investment advice. Brokerage services, custody of funds and
+					trade execution are provided by Alpaca, which does not warrant or guarantee
+					that Pacalaca will work as advertised or expected. Investing involves risk,
+					including the possible loss of principal.
+				</p>
+			</div>
+		</div>
+	</section>
+</Layout>

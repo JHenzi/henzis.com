@@ -1,3 +1,5 @@
+import { withBase } from "@/lib/utils";
+
 const tiles = [
   {
     shape: "h-[34px] w-[34px] -rotate-6 border-[3px] border-line bg-brand-blue",
@@ -52,12 +54,32 @@ export function Pacalaca() {
           ))}
         </div>
 
-        <div className="mt-9 text-center">
+        <div className="mx-auto mt-10 max-w-[820px] border-[3px] border-line bg-card p-3 shadow-hard-xl">
+          <img
+            src="/pacalaca/portfolio-value.png"
+            width="945"
+            height="465"
+            alt="Current portfolio value with a one-month chart labelled flow-adjusted return, excludes deposits and withdrawals, and timeframe buttons from 1D to ALL."
+            className="block w-full border-2 border-line"
+            loading="lazy"
+          />
+          <span className="mono-label mt-3 inline-block border-2 border-line bg-paper px-2 py-1 text-[11px] tracking-[0.1em] text-ink-soft">
+            [ performance · deposits taken out, so the line is the investments ]
+          </span>
+        </div>
+
+        <div className="mt-9 flex flex-wrap justify-center gap-3">
+          <a
+            href={withBase("/pacalaca")}
+            className="mono-label inline-block border-[3px] border-line bg-brand-blue px-5 py-3 text-xs tracking-[0.06em] text-on-accent no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs"
+          >
+            Learn more →
+          </a>
           <a
             href="https://pacalaca.app"
             target="_blank"
             rel="noopener noreferrer"
-            className="mono-label inline-block border-[3px] border-line bg-brand-blue px-5 py-3 text-xs tracking-[0.06em] text-on-accent no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs"
+            className="mono-label inline-block border-[3px] border-line bg-card px-5 py-3 text-xs tracking-[0.06em] text-ink no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs"
           >
             Get started free →
           </a>

@@ -1,3 +1,5 @@
+import { withBase } from "@/lib/utils";
+
 const products = [
   {
     number: "01",
@@ -20,7 +22,8 @@ const products = [
       "Investing built for humans — plain-language performance, honest activity, and trades explained like a friend would.",
     bullets: ["No jargon, ever", "One clear view", "Free to use"],
     cta: "Learn more →",
-    href: "https://pacalaca.app",
+    href: withBase("/pacalaca"),
+    internal: true,
     accent: "brand-blue",
     accentBg: "bg-brand-blue",
     accentText: "text-brand-blue",
@@ -86,8 +89,8 @@ export function Products() {
             </ul>
             <a
               href={p.href}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={p.internal ? undefined : "_blank"}
+              rel={p.internal ? undefined : "noopener noreferrer"}
               className={`mono-label inline-block border-[3px] border-line px-4 py-2.5 text-xs tracking-[0.06em] text-on-accent no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs ${p.accentBg}`}
             >
               {p.cta}

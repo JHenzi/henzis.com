@@ -34,6 +34,14 @@ export function CommandPalette() {
       category: "Navigation",
     },
     {
+      id: "pacalaca",
+      title: "Pacalaca",
+      description: "Investing for humans — the write-up",
+      icon: FileText,
+      action: () => window.location.href = withBase("/pacalaca"),
+      category: "Navigation",
+    },
+    {
       id: "intelligent-hvac",
       title: "Intelligent HVAC",
       description: "Open-source Home Assistant integration that learns your house",

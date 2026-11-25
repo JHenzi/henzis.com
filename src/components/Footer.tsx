@@ -70,6 +70,12 @@ export function Footer() {
                 About
               </a>
               <a
+                href={withBase("/pacalaca")}
+                className="text-paper no-underline hover:text-brand-yellow"
+              >
+                Pacalaca
+              </a>
+              <a
                 href={withBase("/intelligent-hvac")}
                 className="text-paper no-underline hover:text-brand-yellow"
               >

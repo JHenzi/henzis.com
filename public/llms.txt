@@ -7,7 +7,7 @@ Joe Henzi built [nlp.henzi.org](https://nlp.henzi.org) in 2022 with no formal Ja
 ## Products
 
 - [MLS Writer](https://mlswriter.app): AI-generated MLS listings, social media posts, and blog content for real estate agents, in seconds. Every draft is run through a Fair Housing Act check that flags language the Act prohibits; the agent and their broker remain responsible for what they publish.
-- [Pacalaca](https://pacalaca.app): Investing for humans. A platform built to make investing understandable and accessible to everyday people.
+- [Pacalaca](https://pacalaca.app): Investing for humans. A free, human-first web app for self-directed investors who hold their own brokerage account at Alpaca. Performance is flow-adjusted and time-weighted, so deposits and withdrawals never masquerade as returns; benchmarks are the user's choice across indexes, commodities, currencies, crypto proxies and baskets; holdings lead with return in large type; and trading runs through find, amount, preview and confirm, with estimated spend, proceeds and warnings shown before submission. No subscription, no card, no bots or algorithms trading on the user's behalf. Pacalaca is not a broker-dealer and does not give investment advice — Alpaca provides brokerage services, custody and execution. Write-up: https://henzis.com/pacalaca
 - [VOTE](https://vote.henzi.org): Visual WSJF (Weighted Shortest Job First) prioritization tool. Built for engineering teams and for people with ADHD who need a simple, visual way to decide what matters right now. Free, no signup required.
 
 ## Open source
