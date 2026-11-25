@@ -55,10 +55,22 @@ The repository is public for the same reason the theme is public — we believe 
 ```bash
 npm install
 npm run dev       # http://localhost:4321
-npm run build     # outputs to dist/
+npm run build     # outputs to dist/ -- LOCAL ONLY, this does not deploy
 ```
 
-The `dist/` folder is served by Nginx at [henzis.com](https://henzis.com).
+### Deploy
+
+nginx serves `dist/` from the checkout at `/docker/henzis.com` **on the Hetzner
+box**, so the build on that box is the deploy. Building on a laptop only
+refreshes the laptop's `dist/`, and pushing to GitHub alone changes nothing.
+
+To publish, from anywhere:
+
+```bash
+ssh hetzner 'cd /docker/henzis.com && git pull --ff-only && npm run build'
+```
+
+Commit and push first, or the pull has nothing to fetch.
 
 ---
 
