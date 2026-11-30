@@ -33,6 +33,22 @@ const projects = [
     accentBg: "bg-brand-blue",
     accentText: "text-brand-blue",
   },
+  {
+    name: "Deja Vu for Obsidian",
+    repo: "github.com/JHenzi/obsidian-deja-vu",
+    href: withBase("/deja-vu"),
+    source: "https://github.com/JHenzi/obsidian-deja-vu",
+    status: "Version 1.0.2 \u00b7 MIT",
+    description:
+      "You've thought this before \u2014 maybe in a daily note months ago, or in entirely different words. Deja Vu is a free Obsidian plugin that brings those sentences back while you write. As you type, a side panel shows the sentences from across your vault that mean something similar to the one your cursor is in, each with the lines around it. It compares meaning, not keywords, a sentence at a time rather than whole notes.",
+    bullets: [
+      "In Obsidian's Community Plugins directory",
+      "Runs locally \u2014 no server, no account, no API key",
+      "Nothing leaves your device but a one-time 23 MB model download",
+    ],
+    accentBg: "bg-brand-purple",
+    accentText: "text-brand-purple",
+  },
 ];
 
 export function OpenSource() {
