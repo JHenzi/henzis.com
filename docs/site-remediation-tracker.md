@@ -38,7 +38,7 @@ crawlable and submitted for indexing.
 ### Resolution — 2026-08-17
 
 Ten files deleted, three edited. Committed as `ef448ce`; docs as `dfc9b8e`.
-**Committed is not deployed** — see the deploy note at the end of this file.
+**Committed is not deployed** — publishing is `git pull && npm run build` on the Hetzner box.
 
 | Deleted | Why |
 |---|---|
@@ -369,3 +369,17 @@ commit `08c4e68`:
 uncommitted deletion of `.github/workflows/deploy.yml` and the `src/lib/utils.ts` edit from
 another session are also still sitting in the index. None of this is live until it's
 committed and deployed — and conversely, **every P0 above is live right now.**
+
+---
+
+## Deploy
+
+The Hetzner box has a checkout of this repo. To publish:
+
+```bash
+git pull && npm run build
+```
+
+nginx serves `dist/` from that checkout, so the build *is* the deploy — no rsync, no
+release directories, no symlink swap. Pushing to GitHub alone changes nothing; the pull on
+the box is what matters.

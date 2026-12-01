@@ -34,7 +34,7 @@ business selling MLS Writer and Pacalaca should be reachable.
 ## 2. Constraint: the site is static
 
 `astro.config.js` has no `output` set, so it's `static` — `npm run build` emits HTML to
-`dist/`, rsynced to nginx on Hetzner. **There is no server-side request handling.** Astro
+`dist/`, which nginx serves from the checkout on the Hetzner box. **There is no server-side request handling.** Astro
 Actions and API routes are unavailable without switching to an SSR adapter, which would
 mean running a Node process on the box and is far more machinery than one form justifies.
 
@@ -253,17 +253,16 @@ vendor independence here. Revisit if the volume ever justifies it.
 | **3** | `contact.astro` + `ContactForm.tsx` + honeypot + no-JS fallback | Page exists, 404/palette links work |
 | **4** | Header nav + footer link | Reachable without guessing the URL |
 | **5** | Submit a real test message end-to-end; confirm it arrives | Actually works |
-| **6** | Deploy — `npm run build`, rsync `dist/` to Hetzner | Live |
+| **6** | Deploy — `git pull && npm run build` on the Hetzner box | Live |
 
 **Phases 1–2 come before phase 3 deliberately.** The page is maybe two hours of work and
 the policy is the thing gating it, so building the form first just means it sits finished
 and unshippable. Do the boring part first.
 
-Phase 6 is listed because it's easy to forget: **pushing to GitHub does not deploy this
-site.** There is no CI workflow — the fork's GitHub Pages one was deleted as residue, and
-henzis.com is nginx serving `dist/` from Hetzner. Nothing reaches production without a
-build and an rsync. See [`microblog-plan.md §9`](./microblog-plan.md) for the automation
-that would change that.
+Phase 6 is listed because it's a separate step: the box has a checkout of this repo and
+nginx serves its `dist/`, so publishing is `git pull && npm run build` there. Pushing to
+GitHub alone changes nothing. There is no CI — the fork's GitHub Pages workflow was deleted
+as residue. See [`microblog-plan.md §9`](./microblog-plan.md) for automating it.
 
 ---
 
