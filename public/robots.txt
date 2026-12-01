@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://henzis.com/sitemap-index.xml
