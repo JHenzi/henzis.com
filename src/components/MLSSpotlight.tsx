@@ -28,6 +28,14 @@ export function MLSSpotlight() {
               <div className="mono-label text-[11px] text-brand-red">Everywhere</div>
               <div className="mt-1 font-bold">Facebook, X, blogs &amp; more</div>
             </div>
+            <a
+              href="https://mlswriter.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mono-label block border-[3px] border-line bg-brand-red px-5 py-3.5 text-center text-xs tracking-[0.06em] text-on-accent no-underline shadow-hard transition-transform hover:translate-x-px hover:translate-y-px hover:shadow-hard-xs sm:col-span-2"
+            >
+              Try MLS Writer, free →
+            </a>
           </div>
         </div>
 
